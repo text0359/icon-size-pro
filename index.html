@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IconResize PNG</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar card">
+        <div>
+          <p class="eyebrow">IconResize PNG</p>
+          <h1>Gerador de ícones multiplataforma</h1>
+        </div>
+        <button id="theme-toggle" class="ghost-btn" type="button">🌙 Dark mode</button>
+      </header>
+
+      <main class="grid-layout">
+        <section class="card panel" id="home-panel">
+          <h2>Home / Resize</h2>
+          <label id="dropzone" class="dropzone" for="file-input">
+            <input id="file-input" type="file" accept="image/png" />
+            <strong>Arraste e solte um PNG</strong>
+            <span>ou clique para selecionar arquivo</span>
+          </label>
+
+          <div class="preview-wrap">
+            <canvas id="preview-canvas" width="256" height="256"></canvas>
+            <p id="preview-meta">Nenhum arquivo carregado.</p>
+          </div>
+
+          <div class="control-grid">
+            <label>
+              Fit mode
+              <select id="fit-mode">
+                <option value="contain">Contain</option>
+                <option value="cover">Cover</option>
+                <option value="fill">Fill</option>
+              </select>
+            </label>
+            <label>
+              Padding (%)
+              <input id="padding" type="number" min="0" max="45" value="0" />
+            </label>
+            <label>
+              Safe area (%)
+              <input id="safe-area" type="number" min="0" max="30" value="0" />
+            </label>
+            <label>
+              Fundo
+              <select id="bg-mode">
+                <option value="transparent">Transparente</option>
+                <option value="solid">Cor sólida</option>
+              </select>
+            </label>
+            <label>
+              Cor do fundo
+              <input id="bg-color" type="color" value="#111827" />
+            </label>
+            <label class="check-row">
+              <input id="keep-ratio" type="checkbox" checked />
+              Manter proporção
+            </label>
+          </div>
+        </section>
+
+        <section class="card panel" id="presets-panel">
+          <h2>Presets</h2>
+          <div class="preset-list" id="preset-list"></div>
+
+          <h3>Custom size</h3>
+          <div class="custom-row">
+            <input id="custom-name" type="text" placeholder="nome.png" />
+            <input id="custom-size" type="number" min="16" max="2048" placeholder="Tamanho" />
+            <button id="add-custom" class="primary-btn" type="button">Adicionar</button>
+          </div>
+          <ul id="custom-list" class="custom-list"></ul>
+        </section>
+
+        <section class="card panel" id="result-panel">
+          <h2>Resultado / Exportação</h2>
+          <p class="muted" id="selection-summary">0 arquivos selecionados.</p>
+          <button id="export-btn" class="primary-btn" type="button" disabled>Exportar ZIP</button>
+          <a id="download-link" class="download-link" hidden>Baixar ZIP</a>
+        </section>
+
+        <section class="card panel" id="settings-panel">
+          <h2>Configurações</h2>
+          <p class="muted">
+            Processamento 100% local no navegador. Nenhum upload para servidor.
+          </p>
+          <p class="muted">Layout em grid 8px, animações suaves e estilo clean premium.</p>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
